@@ -6,8 +6,7 @@
 (function () {
   var links = [
     { page: "book", href: "index.html", label: "Book" },
-    { page: "jewelry", href: "jewelry.html", label: "Jewelry/Other for Sale" },
-    { page: "dog-treats", href: "dog-treats.html", label: "Dog Treats" }
+    { page: "trinity", href: "trinity.html", label: "Trinity of Life Advocate" }
   ];
 
   function renderNavbar(currentPage) {

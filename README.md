@@ -7,10 +7,43 @@ in a browser to preview, or upload the whole folder to any static host
 ## Pages
 
 - `index.html` — the book sale section (fully built) — this is the site's landing page
-- `jewelry.html` — "Jewelry/Other for Sale" (fully built) — listings managed via `admin.html`, see below
-- `dog-treats.html` — "Mack's Snacks" (fully built) — same hero/detail/checkout pattern as the book page, see below
+- `trinity.html` — "Trinity of Life Advocate," a holistic wellness
+  consulting practice (fully built) — four core services, scope-of-
+  practice/compliance copy, rates, and a link to the printable intake
+  form, see below
+- `intake-form.html` — standalone, print-optimized Client Intake &
+  Informed Consent Form for Trinity of Life Advocate, linked from
+  `trinity.html`. No navbar/footer by design (it's not a page to browse,
+  it's a document to print or save as a PDF) — has its own "Print / Save
+  as PDF" button. `files/trinity-intake-consent-form.pdf` is a pre-
+  generated PDF of the same content (see "Regenerating the intake form
+  PDF" below), linked as the direct download next to the printable page.
+- `jewelry.html` — "Jewelry/Other for Sale" (fully built, but **hidden
+  from the navbar** — see below) — listings managed via `admin.html`,
+  see further down
+- `dog-treats.html` — "Mack's Snacks" (fully built, but **hidden from
+  the navbar** — see below) — same hero/detail/checkout pattern as the
+  book page, see below
 - `admin.html` — password-protected console for adding, editing, and
   removing jewelry listings, see below
+
+### Jewelry and Dog Treats are hidden, not deleted
+
+The site pivoted to feature Trinity of Life Advocate instead of selling
+jewelry/other items and dog treats, so `js/site-shell.js`'s navbar no
+longer links to `jewelry.html` or `dog-treats.html`. Everything else is
+untouched on purpose: both pages, `admin.html` and its jewelry listing
+management, every `src/routes/jewelry-*.js` Worker route, and all
+existing listings data/images are still fully live at their direct
+URLs — nothing was deleted. If either page is wanted back, restoring the
+two entries in `js/site-shell.js`'s `links` array is the entire job.
+
+This is a deliberate, low-risk choice given these pages' real-world
+history: unlike the old `discussion.html` (see below), nothing about
+hiding jewelry/dog-treats from the navbar introduces a new way for
+someone to reach something they shouldn't — admin writes were already
+password-gated, and simply not linking to a page doesn't expose
+anything that wasn't already reachable by anyone who had the URL.
 
 There used to be a `discussion.html` — a login-free chat page. It was
 removed entirely (page, admin sections, Worker routes, the D1 database)
@@ -19,6 +52,27 @@ even with the page hidden and unlinked — hiding the front-end didn't
 stop direct requests to the still-live API underneath it. If a public
 discussion feature comes back later, it needs real moderation/abuse
 controls designed in from the start, not bolted on after the fact.
+
+## Regenerating the intake form PDF
+
+`files/trinity-intake-consent-form.pdf` is a static, pre-generated file
+committed to the repo — it is not built on the fly. After editing
+`intake-form.html` or `css/intake-form.css`, regenerate it by serving
+the site locally and printing the live page with headless Chrome:
+
+```
+python3 -m http.server 8940 &
+google-chrome --headless --disable-gpu --no-sandbox --disable-dev-shm-usage \
+  --print-to-pdf=files/trinity-intake-consent-form.pdf \
+  --no-pdf-header-footer \
+  http://localhost:8940/intake-form.html
+```
+
+Then re-check the page count/layout (`pdfinfo files/trinity-intake-consent-form.pdf`)
+before committing — the printable page's CSS uses `break-inside: avoid`
+only on the small per-clause blocks in Section 3, deliberately not on
+whole `<section>`s, since avoiding a break on an entire tall section
+can force it onto a fresh page and waste a page per section.
 
 ## Editing text
 
